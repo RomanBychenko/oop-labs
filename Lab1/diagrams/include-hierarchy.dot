@@ -1,0 +1,39 @@
+digraph Lab1 {
+  graph [rankdir=TB, bgcolor="white", pad=0.28, nodesep=0.35, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="Lab1 — ієрархія #include та ресурсів"];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#526477", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.09"];
+  edge [color="#465a70", arrowsize=0.65, fontname="DejaVu Sans", fontsize=10];
+  "Lab1.cpp" [fillcolor="#dceaf5", penwidth=1.5];
+  {rank=min; "Lab1.cpp";}
+  subgraph cluster_main {
+    label="Файли головної програми"; fontsize=12; style="rounded"; color="#a0acb7";
+    "framework.h"; "Lab1.h"; "Lab1.rc"; "targetver.h"; "Resource.h";
+    "Lab1.ico" [fillcolor="#f0f1f3"]; "small.ico" [fillcolor="#f0f1f3"];
+    {rank=same; "framework.h"; "Lab1.h"; "Lab1.rc";}
+    {rank=same; "targetver.h"; "Resource.h"; "Lab1.ico"; "small.ico";}
+    "framework.h" -> "targetver.h";
+    "Lab1.h" -> "Resource.h";
+    "Lab1.rc" -> "Resource.h";
+    "Lab1.rc" -> "targetver.h";
+    "Lab1.rc" -> {"Lab1.ico" "small.ico"} [style=dashed, color="#7a7a7a"];
+  }
+  subgraph cluster_m1 {
+    label="module1 — вибір групи"; fontsize=12; style="rounded"; color="#a0acb7";
+    {rank=same; "module1.cpp"; "module1.rc";}
+    {rank=same; "module1.h"; "module1.rh";}
+    "module1.h" [fillcolor="#dceaf5"];
+    "module1.cpp" -> {"module1.h" "module1.rh"};
+    "module1.rc" -> "module1.rh";
+  }
+  subgraph cluster_m2 {
+    label="module2 — введення тексту"; fontsize=12; style="rounded"; color="#a0acb7";
+    {rank=same; "module2.cpp"; "module2.rc";}
+    {rank=same; "module2.h"; "module2.rh";}
+    "module2.h" [fillcolor="#dceaf5"];
+    "module2.cpp" -> {"module2.h" "module2.rh"};
+    "module2.rc" -> "module2.rh";
+  }
+  "Lab1.cpp" -> {"framework.h" "Lab1.h" "module1.h" "module2.h"};
+  legend [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2"><TR><TD ALIGN="LEFT">Суцільна стрілка — директива #include</TD></TR><TR><TD ALIGN="LEFT">Пунктирна стрілка — підключення іконки у ресурсі</TD></TR><TR><TD ALIGN="LEFT">Системні заголовки SDK та STL не показано</TD></TR></TABLE>> , fontsize=10];
+  {rank=max; legend;}
+  "Resource.h" -> legend [style=invis];
+}
