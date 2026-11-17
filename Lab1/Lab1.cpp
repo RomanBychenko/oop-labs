@@ -3,8 +3,15 @@
 
 #include "framework.h"
 #include "Lab1.h"
+#include "module1.h"
+#include "module2.h"
+#include <string>
 
 #define MAX_LOADSTRING 100
+#define IDM_WORK1 41001
+#define IDM_WORK2 41002
+
+static std::wstring displayedText;
 
 // Глобальные переменные:
 HINSTANCE hInst;                                // текущий экземпляр
@@ -105,6 +112,18 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
       return FALSE;
    }
 
+
+   HMENU mainMenu = GetMenu(hWnd);
+   HMENU workMenu = CreatePopupMenu();
+
+   AppendMenuW(workMenu, MF_STRING, IDM_WORK1, L"Робота1");
+   AppendMenuW(workMenu, MF_STRING, IDM_WORK2, L"Робота2");
+
+   InsertMenuW(mainMenu, 1, MF_BYPOSITION | MF_POPUP,
+       reinterpret_cast<UINT_PTR>(workMenu), L"Роботи");
+
+   DrawMenuBar(hWnd);
+
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
@@ -131,6 +150,20 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // Разобрать выбор в меню:
             switch (wmId)
             {
+
+            case IDM_WORK1:
+                if (ShowGroupDialog(hWnd, displayedText) == 1)
+                {
+                    InvalidateRect(hWnd, nullptr, TRUE);
+                }
+                break;
+
+            case IDM_WORK2:
+                if (ShowTextDialog(hWnd, displayedText) == 1)
+                {
+                    InvalidateRect(hWnd, nullptr, TRUE);
+                }
+                break;
             case IDM_ABOUT:
                 DialogBox(hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
                 break;
@@ -143,12 +176,16 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         }
         break;
     case WM_PAINT:
-        {
-            PAINTSTRUCT ps;
-            BeginPaint(hWnd, &ps);
-            // TODO: Добавьте сюда любой код рисования...
-            EndPaint(hWnd, &ps);
-        }
+    {
+        PAINTSTRUCT ps;
+        HDC hdc = BeginPaint(hWnd, &ps);
+
+        TextOutW(hdc, 20, 20,
+            displayedText.c_str(),
+            static_cast<int>(displayedText.length()));
+
+        EndPaint(hWnd, &ps);
+    }
         break;
     case WM_DESTROY:
         PostQuitMessage(0);

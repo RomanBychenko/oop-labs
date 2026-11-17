@@ -1,0 +1,4 @@
+﻿#pragma once
+
+#define IDD_GROUP_MOD1 1001
+#define IDC_GROUP_LIST_MOD1 1002
