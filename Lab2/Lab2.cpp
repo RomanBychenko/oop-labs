@@ -1,226 +1,335 @@
-﻿// Lab2.cpp : Определяет точку входа для приложения.
-//
-
-#include "framework.h"
+﻿#include "framework.h"
 #include "Lab2.h"
+#include "shape_editor.h"
+#include <windowsx.h>
 
 #define MAX_LOADSTRING 100
 
-// Глобальные переменные:
-HINSTANCE hInst;                                // текущий экземпляр
-WCHAR szTitle[MAX_LOADSTRING];                  // Текст строки заголовка
-WCHAR szWindowClass[MAX_LOADSTRING];            // имя класса главного окна
+// Глобальні змінні
+HINSTANCE hInst;
+WCHAR szTitle[MAX_LOADSTRING];
+WCHAR szWindowClass[MAX_LOADSTRING];
 
-// Отправить объявления функций, включенных в этот модуль кода:
-ATOM                MyRegisterClass(HINSTANCE hInstance);
-BOOL                InitInstance(HINSTANCE, int);
-LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
-INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
+// Головний об'єкт графічного редактора
+static ShapeObjectsEditor shapeEditor;
 
-int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
-                     _In_opt_ HINSTANCE hPrevInstance,
-                     _In_ LPWSTR    lpCmdLine,
-                     _In_ int       nCmdShow)
+// Оголошення функцій
+ATOM MyRegisterClass(HINSTANCE hInstance);
+BOOL InitInstance(HINSTANCE, int);
+LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);
+INT_PTR CALLBACK About(HWND, UINT, WPARAM, LPARAM);
+
+// Головна функція програми
+int APIENTRY wWinMain(
+    _In_ HINSTANCE hInstance,
+    _In_opt_ HINSTANCE hPrevInstance,
+    _In_ LPWSTR lpCmdLine,
+    _In_ int nCmdShow)
 {
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 
-    // TODO: Разместите код здесь.
+    LoadStringW(hInstance, IDS_APP_TITLE,
+        szTitle, MAX_LOADSTRING);
 
-    // Инициализация глобальных строк
-    LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
-    LoadStringW(hInstance, IDC_LAB2, szWindowClass, MAX_LOADSTRING);
-    MyRegisterClass(hInstance);
+    LoadStringW(hInstance, IDC_LAB2,
+        szWindowClass, MAX_LOADSTRING);
 
-    // Выполнить инициализацию приложения:
-    if (!InitInstance (hInstance, nCmdShow))
+    if (!MyRegisterClass(hInstance))
+        return 1;
+
+    if (!InitInstance(hInstance, nCmdShow))
+        return 1;
+
+    HACCEL hAccelTable = LoadAccelerators(
+        hInstance, MAKEINTRESOURCE(IDC_LAB2));
+
+    MSG msg = {};
+    BOOL result;
+
+    // Цикл обробки повідомлень Windows
+    while ((result = GetMessageW(&msg, nullptr, 0, 0)) > 0)
     {
-        return FALSE;
-    }
-
-    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_LAB2));
-
-    MSG msg;
-
-    // Цикл основного сообщения:
-    while (GetMessage(&msg, nullptr, 0, 0))
-    {
-        if (!TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
+        if (!hAccelTable ||
+            !TranslateAcceleratorW(
+                msg.hwnd, hAccelTable, &msg))
         {
             TranslateMessage(&msg);
-            DispatchMessage(&msg);
+            DispatchMessageW(&msg);
         }
     }
 
-    return (int) msg.wParam;
+    if (result == -1)
+        return 1;
+
+    return static_cast<int>(msg.wParam);
 }
 
-
-
-//
-//  ФУНКЦИЯ: MyRegisterClass()
-//
-//  ЦЕЛЬ: Регистрирует класс окна.
-//
+// Реєстрація класу головного вікна
 ATOM MyRegisterClass(HINSTANCE hInstance)
 {
-    WNDCLASSEXW wcex;
+    WNDCLASSEXW wcex = {};
 
-    wcex.cbSize = sizeof(WNDCLASSEX);
+    wcex.cbSize = sizeof(WNDCLASSEXW);
+    wcex.style = CS_HREDRAW | CS_VREDRAW;
+    wcex.lpfnWndProc = WndProc;
+    wcex.cbClsExtra = 0;
+    wcex.cbWndExtra = 0;
+    wcex.hInstance = hInstance;
 
-    wcex.style          = CS_HREDRAW | CS_VREDRAW;
-    wcex.lpfnWndProc    = WndProc;
-    wcex.cbClsExtra     = 0;
-    wcex.cbWndExtra     = 0;
-    wcex.hInstance      = hInstance;
-    wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_LAB2));
-    wcex.hCursor        = LoadCursor(nullptr, IDC_ARROW);
-    wcex.hbrBackground  = (HBRUSH)(COLOR_WINDOW+1);
-    wcex.lpszMenuName   = MAKEINTRESOURCEW(IDC_LAB2);
-    wcex.lpszClassName  = szWindowClass;
-    wcex.hIconSm        = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
+    wcex.hIcon = LoadIcon(
+        hInstance, MAKEINTRESOURCE(IDI_LAB2));
+
+    wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
+
+    wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+
+    wcex.lpszMenuName = MAKEINTRESOURCEW(IDC_LAB2);
+    wcex.lpszClassName = szWindowClass;
+
+    wcex.hIconSm = LoadIcon(
+        hInstance, MAKEINTRESOURCE(IDI_SMALL));
 
     return RegisterClassExW(&wcex);
 }
 
-//
-//   ФУНКЦИЯ: InitInstance(HINSTANCE, int)
-//
-//   ЦЕЛЬ: Сохраняет маркер экземпляра и создает главное окно
-//
-//   КОММЕНТАРИИ:
-//
-//        В этой функции маркер экземпляра сохраняется в глобальной переменной, а также
-//        создается и выводится главное окно программы.
-//
+// Створення головного вікна
 BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 {
-   hInst = hInstance; // Сохранить маркер экземпляра в глобальной переменной
+    hInst = hInstance;
 
-   HWND hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
-      CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, hInstance, nullptr);
+    HWND hWnd = CreateWindowW(
+        szWindowClass,
+        szTitle,
+        WS_OVERLAPPEDWINDOW,
+        CW_USEDEFAULT,
+        CW_USEDEFAULT,
+        900,
+        650,
+        nullptr,
+        nullptr,
+        hInstance,
+        nullptr);
 
-   if (!hWnd)
-   {
-      return FALSE;
-   }
+    if (!hWnd)
+        return FALSE;
 
-   // Створення меню вибору графічних об'єктів
-   HMENU mainMenu = GetMenu(hWnd);
-   HMENU objectsMenu = CreatePopupMenu();
+    // Створення меню графічних об'єктів
+    HMENU mainMenu = GetMenu(hWnd);
+    HMENU objectsMenu = CreatePopupMenu();
 
-   // Додавання типів фігур
-   AppendMenuW(objectsMenu, MF_STRING, IDM_POINT, L"Крапка");
-   AppendMenuW(objectsMenu, MF_STRING, IDM_LINE, L"Лінія");
-   AppendMenuW(objectsMenu, MF_STRING, IDM_RECT, L"Прямокутник");
-   AppendMenuW(objectsMenu, MF_STRING, IDM_ELLIPSE, L"Еліпс");
+    if (!mainMenu || !objectsMenu)
+    {
+        if (objectsMenu)
+            DestroyMenu(objectsMenu);
 
-   // Українські назви головного меню
-   ModifyMenuW(mainMenu, 0,
-       MF_BYPOSITION | MF_POPUP,
-       reinterpret_cast<UINT_PTR>(GetSubMenu(mainMenu, 0)),
-       L"Файл");
+        DestroyWindow(hWnd);
+        return FALSE;
+    }
 
-   ModifyMenuW(mainMenu, 1,
-       MF_BYPOSITION | MF_POPUP,
-       reinterpret_cast<UINT_PTR>(GetSubMenu(mainMenu, 1)),
-       L"Довідка");
+    AppendMenuW(objectsMenu, MF_STRING,
+        IDM_POINT, L"Крапка");
 
-   // Вставка меню між пунктами "Файл" та "Довідка"
-   InsertMenuW(mainMenu, 1, MF_BYPOSITION | MF_POPUP,
-       reinterpret_cast<UINT_PTR>(objectsMenu), L"Об’єкти");
+    AppendMenuW(objectsMenu, MF_STRING,
+        IDM_LINE, L"Лінія");
 
-   DrawMenuBar(hWnd);
+    AppendMenuW(objectsMenu, MF_STRING,
+        IDM_RECT, L"Прямокутник");
 
-   SetWindowTextW(hWnd, L"Lab2 — Крапка");
+    AppendMenuW(objectsMenu, MF_STRING,
+        IDM_ELLIPSE, L"Еліпс");
 
+    // Українські назви головного меню
+    MENUITEMINFOW menuInfo = {};
+    menuInfo.cbSize = sizeof(MENUITEMINFOW);
+    menuInfo.fMask = MIIM_STRING;
 
-   ShowWindow(hWnd, nCmdShow);
-   UpdateWindow(hWnd);
+    wchar_t fileName[] = L"Файл";
+    wchar_t helpName[] = L"Довідка";
 
-   return TRUE;
+    menuInfo.dwTypeData = fileName;
+    SetMenuItemInfoW(mainMenu, 0, TRUE, &menuInfo);
+
+    menuInfo.dwTypeData = helpName;
+    SetMenuItemInfoW(mainMenu, 1, TRUE, &menuInfo);
+
+    // Меню "Об'єкти" між "Файл" та "Довідка"
+    if (!InsertMenuW(
+        mainMenu,
+        1,
+        MF_BYPOSITION | MF_POPUP,
+        reinterpret_cast<UINT_PTR>(objectsMenu),
+        L"Об’єкти"))
+    {
+        DestroyMenu(objectsMenu);
+        DestroyWindow(hWnd);
+        return FALSE;
+    }
+
+    DrawMenuBar(hWnd);
+
+    // Початковий інструмент - крапка
+    shapeEditor.StartPointEditor(hWnd);
+
+    ShowWindow(hWnd, nCmdShow);
+    UpdateWindow(hWnd);
+
+    return TRUE;
 }
 
-//
-//  ФУНКЦИЯ: WndProc(HWND, UINT, WPARAM, LPARAM)
-//
-//  ЦЕЛЬ: Обрабатывает сообщения в главном окне.
-//
-//  WM_COMMAND  - обработать меню приложения
-//  WM_PAINT    - Отрисовка главного окна
-//  WM_DESTROY  - отправить сообщение о выходе и вернуться
-//
-//
-LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+// Обробка повідомлень головного вікна
+LRESULT CALLBACK WndProc(
+    HWND hWnd, UINT message,
+    WPARAM wParam, LPARAM lParam)
 {
     switch (message)
     {
     case WM_COMMAND:
+    {
+        int wmId = LOWORD(wParam);
+
+        switch (wmId)
         {
-            int wmId = LOWORD(wParam);
-            // Разобрать выбор в меню:
-            switch (wmId)
-            {
-            case IDM_POINT:
-                SetWindowTextW(hWnd, L"Lab2 — Крапка");
-                break;
+        case IDM_POINT:
+            shapeEditor.StartPointEditor(hWnd);
+            break;
 
-            case IDM_LINE:
-                SetWindowTextW(hWnd, L"Lab2 — Лінія");
-                break;
+        case IDM_LINE:
+            shapeEditor.StartLineEditor(hWnd);
+            break;
 
-            case IDM_RECT:
-                SetWindowTextW(hWnd, L"Lab2 — Прямокутник");
-                break;
+        case IDM_RECT:
+            shapeEditor.StartRectEditor(hWnd);
+            break;
 
-            case IDM_ELLIPSE:
-                SetWindowTextW(hWnd, L"Lab2 — Еліпс");
-                break;
+        case IDM_ELLIPSE:
+            shapeEditor.StartEllipseEditor(hWnd);
+            break;
 
-            case IDM_ABOUT:
-                DialogBox(hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
-                break;
-            case IDM_EXIT:
-                DestroyWindow(hWnd);
-                break;
-            default:
-                return DefWindowProc(hWnd, message, wParam, lParam);
-            }
+        case IDM_ABOUT:
+            DialogBox(
+                hInst,
+                MAKEINTRESOURCE(IDD_ABOUTBOX),
+                hWnd,
+                About);
+            break;
+
+        case IDM_EXIT:
+            DestroyWindow(hWnd);
+            break;
+
+        default:
+            return DefWindowProcW(
+                hWnd, message, wParam, lParam);
         }
         break;
+    }
+
+    // Початок малювання
+    case WM_LBUTTONDOWN:
+    {
+        POINT point = {
+            GET_X_LPARAM(lParam),
+            GET_Y_LPARAM(lParam)
+        };
+
+        shapeEditor.OnLBdown(hWnd, point);
+        break;
+    }
+
+    // Переміщення миші
+    case WM_MOUSEMOVE:
+    {
+        POINT point = {
+            GET_X_LPARAM(lParam),
+            GET_Y_LPARAM(lParam)
+        };
+
+        shapeEditor.OnMouseMove(hWnd, point);
+        break;
+    }
+
+    // Завершення малювання
+    case WM_LBUTTONUP:
+    {
+        POINT point = {
+            GET_X_LPARAM(lParam),
+            GET_Y_LPARAM(lParam)
+        };
+
+        shapeEditor.OnLBup(hWnd, point);
+        break;
+    }
+
+    // Перемальовування вікна
     case WM_PAINT:
-        {
-            PAINTSTRUCT ps;
-            BeginPaint(hWnd, &ps);
-            // TODO: Добавьте сюда любой код рисования...
-            EndPaint(hWnd, &ps);
-        }
+    {
+        PAINTSTRUCT ps;
+        HDC hdc = BeginPaint(hWnd, &ps);
+
+        shapeEditor.OnPaint(hdc);
+
+        EndPaint(hWnd, &ps);
         break;
+    }
+
+    // Втрата захоплення миші
+    case WM_CAPTURECHANGED:
+        shapeEditor.OnCancel(hWnd);
+        break;
+
+        // Скасування поточного малювання
+    case WM_CANCELMODE:
+        shapeEditor.OnCancel(hWnd);
+        return DefWindowProcW(
+            hWnd, message, wParam, lParam);
+
+        // Скасування малювання клавішею Escape
+    case WM_KEYDOWN:
+        if (wParam == VK_ESCAPE)
+        {
+            shapeEditor.OnCancel(hWnd);
+            break;
+        }
+
+        return DefWindowProcW(
+            hWnd, message, wParam, lParam);
+
+        // Завершення роботи програми
     case WM_DESTROY:
+        shapeEditor.OnCancel(hWnd);
         PostQuitMessage(0);
         break;
+
     default:
-        return DefWindowProc(hWnd, message, wParam, lParam);
+        return DefWindowProcW(
+            hWnd, message, wParam, lParam);
     }
+
     return 0;
 }
 
-// Обработчик сообщений для окна "О программе".
-INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+// Обробка діалогового вікна "Про програму"
+INT_PTR CALLBACK About(
+    HWND hDlg, UINT message,
+    WPARAM wParam, LPARAM lParam)
 {
     UNREFERENCED_PARAMETER(lParam);
+
     switch (message)
     {
     case WM_INITDIALOG:
-        return (INT_PTR)TRUE;
+        return TRUE;
 
     case WM_COMMAND:
-        if (LOWORD(wParam) == IDOK || LOWORD(wParam) == IDCANCEL)
+        if (LOWORD(wParam) == IDOK ||
+            LOWORD(wParam) == IDCANCEL)
         {
             EndDialog(hDlg, LOWORD(wParam));
-            return (INT_PTR)TRUE;
+            return TRUE;
         }
         break;
     }
-    return (INT_PTR)FALSE;
+
+    return FALSE;
 }
