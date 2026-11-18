@@ -105,6 +105,36 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
       return FALSE;
    }
 
+   // Створення меню вибору графічних об'єктів
+   HMENU mainMenu = GetMenu(hWnd);
+   HMENU objectsMenu = CreatePopupMenu();
+
+   // Додавання типів фігур
+   AppendMenuW(objectsMenu, MF_STRING, IDM_POINT, L"Крапка");
+   AppendMenuW(objectsMenu, MF_STRING, IDM_LINE, L"Лінія");
+   AppendMenuW(objectsMenu, MF_STRING, IDM_RECT, L"Прямокутник");
+   AppendMenuW(objectsMenu, MF_STRING, IDM_ELLIPSE, L"Еліпс");
+
+   // Українські назви головного меню
+   ModifyMenuW(mainMenu, 0,
+       MF_BYPOSITION | MF_POPUP,
+       reinterpret_cast<UINT_PTR>(GetSubMenu(mainMenu, 0)),
+       L"Файл");
+
+   ModifyMenuW(mainMenu, 1,
+       MF_BYPOSITION | MF_POPUP,
+       reinterpret_cast<UINT_PTR>(GetSubMenu(mainMenu, 1)),
+       L"Довідка");
+
+   // Вставка меню між пунктами "Файл" та "Довідка"
+   InsertMenuW(mainMenu, 1, MF_BYPOSITION | MF_POPUP,
+       reinterpret_cast<UINT_PTR>(objectsMenu), L"Об’єкти");
+
+   DrawMenuBar(hWnd);
+
+   SetWindowTextW(hWnd, L"Lab2 — Крапка");
+
+
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
@@ -131,6 +161,22 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // Разобрать выбор в меню:
             switch (wmId)
             {
+            case IDM_POINT:
+                SetWindowTextW(hWnd, L"Lab2 — Крапка");
+                break;
+
+            case IDM_LINE:
+                SetWindowTextW(hWnd, L"Lab2 — Лінія");
+                break;
+
+            case IDM_RECT:
+                SetWindowTextW(hWnd, L"Lab2 — Прямокутник");
+                break;
+
+            case IDM_ELLIPSE:
+                SetWindowTextW(hWnd, L"Lab2 — Еліпс");
+                break;
+
             case IDM_ABOUT:
                 DialogBox(hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
                 break;

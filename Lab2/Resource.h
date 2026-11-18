@@ -16,6 +16,12 @@
 #ifndef IDC_STATIC
 #define IDC_STATIC				-1
 #endif
+// Ідентифікатори фігур
+#define IDM_POINT       41001
+#define IDM_LINE        41002
+#define IDM_RECT        41003
+#define IDM_ELLIPSE     41004
+
 // Следующие стандартные значения для новых объектов
 //
 #ifdef APSTUDIO_INVOKED
