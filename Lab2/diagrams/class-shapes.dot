@@ -1,0 +1,15 @@
+digraph UML {
+graph [bgcolor="white", pad="0.2", nodesep="0.22", ranksep="0.55", splines=polyline, fontname="DejaVu Sans", fontsize=18, labelloc=t];
+node [shape=plain,fontname="DejaVu Sans",fontsize=11];
+edge [fontname="DejaVu Sans",fontsize=10,color="#45525f",arrowsize=0.8];
+graph [label="Lab2 — класи графічних об’єктів"];
+Shape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><FONT POINT-SIZE="10">«abstract»</FONT><BR/><B>Shape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># xs1, ys1, xs2, ys2: long</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Set(x1, y1, x2, y2)<BR ALIGN="LEFT"/>+ Show(hdc) = 0<BR ALIGN="LEFT"/>+ ShowPreview(hdc)<BR ALIGN="LEFT"/>+ ~Shape() [virtual]<BR ALIGN="LEFT"/># GetBounds() const<BR ALIGN="LEFT"/># DrawGeometry(hdc) = 0<BR ALIGN="LEFT"/># DrawWithStyle(hdc, penStyle, brush)</TD></TR></TABLE>>];
+PointShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>PointShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+LineShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>LineShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+RectShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>RectShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+EllipseShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>EllipseShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+Shape -> PointShape [dir=back,arrowtail=empty];
+Shape -> LineShape [dir=back,arrowtail=empty];
+Shape -> RectShape [dir=back,arrowtail=empty];
+Shape -> EllipseShape [dir=back,arrowtail=empty];
+}

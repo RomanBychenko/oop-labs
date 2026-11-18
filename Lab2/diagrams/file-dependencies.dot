@@ -1,0 +1,28 @@
+digraph Dependencies {
+graph [bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.65", splines=polyline, fontname="DejaVu Sans", fontsize=19, label="Lab2 — залежності файлів та модулів", labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#f3f6f8",color="#647481",fontname="DejaVu Sans",fontsize=12,margin="0.14,0.10"];
+edge [color="#52606c",arrowsize=0.8,fontname="DejaVu Sans",fontsize=10];
+"Lab2.cpp" [fillcolor="#dbe9f6"];
+"Lab2.rc" [fillcolor="#dbe9f6"];
+"shape_editor.cpp" [fillcolor="#dbe9f6"];
+"editor.cpp" [fillcolor="#dbe9f6"];
+"shape.cpp" [fillcolor="#dbe9f6"];
+{rank=same; "Lab2.cpp";"Lab2.rc";"shape_editor.cpp";"editor.cpp";"shape.cpp";}
+"Lab2.cpp" -> "framework.h";
+"Lab2.cpp" -> "Lab2.h";
+"Lab2.cpp" -> "shape_editor.h";
+"framework.h" -> "targetver.h";
+"Lab2.h" -> "Resource.h";
+"Lab2.rc" -> "Resource.h";
+"Lab2.rc" -> "targetver.h";
+"Lab2.rc" -> "Lab2.ico" [style=dashed];
+"Lab2.rc" -> "small.ico" [style=dashed];
+"shape_editor.cpp" -> "shape_editor.h";
+"shape_editor.cpp" -> "editor.h";
+"shape_editor.cpp" -> "shape.h";
+"editor.cpp" -> "editor.h";
+"editor.h" -> "shape.h";
+"shape.cpp" -> "shape.h";
+{rank=sink; Legend;}
+Legend [shape=plain,label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="3"><TR><TD>Суцільна стрілка — #include; пунктирна — підключення іконки в ресурсах.</TD></TR><TR><TD>Системні заголовки Windows SDK і STL не показано.</TD></TR></TABLE>>];
+}

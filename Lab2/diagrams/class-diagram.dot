@@ -1,0 +1,36 @@
+digraph UML {
+graph [bgcolor="white", pad="0.2", nodesep="0.18", ranksep="0.55", splines=polyline, fontname="DejaVu Sans", fontsize=18, label="Lab2 — діаграма класів", labelloc=t];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=10,color="#45525f",arrowsize=0.8];
+Shape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><FONT POINT-SIZE="10">«abstract»</FONT><BR/><B>Shape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># xs1, ys1, xs2, ys2: long</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Set(x1, y1, x2, y2)<BR ALIGN="LEFT"/>+ Show(hdc) = 0<BR ALIGN="LEFT"/>+ ShowPreview(hdc)<BR ALIGN="LEFT"/>+ ~Shape() [virtual]<BR ALIGN="LEFT"/># GetBounds() const<BR ALIGN="LEFT"/># DrawGeometry(hdc) = 0<BR ALIGN="LEFT"/># DrawWithStyle(hdc, penStyle, brush)</TD></TR></TABLE>>];
+PointShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>PointShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+LineShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>LineShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+RectShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>RectShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+EllipseShape [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>EllipseShape</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Show(hdc) override<BR ALIGN="LEFT"/># DrawGeometry(hdc) override</TD></TR></TABLE>>];
+Editor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><FONT POINT-SIZE="10">«abstract»</FONT><BR/><B>Editor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ~Editor() [virtual]<BR ALIGN="LEFT"/>+ OnLBdown(hWnd, point) = 0<BR ALIGN="LEFT"/>+ OnLBup(hWnd, point) = 0<BR ALIGN="LEFT"/>+ OnMouseMove(hWnd, point) = 0<BR ALIGN="LEFT"/>+ OnPaint(hdc) = 0</TD></TR></TABLE>>];
+ShapeEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><FONT POINT-SIZE="10">«abstract»</FONT><BR/><B>ShapeEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- currentShape: Shape*<BR ALIGN="LEFT"/>- startPoint: POINT<BR ALIGN="LEFT"/>- dragging: bool</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ~ShapeEditor() override<BR ALIGN="LEFT"/>+ OnLBdown(hWnd, point)<BR ALIGN="LEFT"/>+ OnLBup(hWnd, point)<BR ALIGN="LEFT"/>+ OnMouseMove(hWnd, point)<BR ALIGN="LEFT"/>+ OnPaint(hdc)<BR ALIGN="LEFT"/>+ TakeShape(): Shape*<BR ALIGN="LEFT"/>+ Cancel(hWnd)<BR ALIGN="LEFT"/># CreateShape() const = 0<BR ALIGN="LEFT"/># SetCoordinates(shape, start, end) const</TD></TR></TABLE>>];
+PointEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>PointEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># CreateShape() const override<BR ALIGN="LEFT"/># SetCoordinates(...) const override</TD></TR></TABLE>>];
+LineEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>LineEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># CreateShape() const override</TD></TR></TABLE>>];
+RectEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>RectEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># CreateShape() const override<BR ALIGN="LEFT"/># SetCoordinates(...) const override</TD></TR></TABLE>>];
+EllipseEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>EllipseEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># CreateShape() const override</TD></TR></TABLE>>];
+ShapeObjectsEditor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52606c"><TR><TD BGCOLOR="#e8eef4"><B>ShapeObjectsEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- MAX_SHAPES: int = 103 [static constexpr]<BR ALIGN="LEFT"/>- pcshape: Shape**<BR ALIGN="LEFT"/>- count: int<BR ALIGN="LEFT"/>- pse: ShapeEditor*</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ShapeObjectsEditor() / ~ShapeObjectsEditor()<BR ALIGN="LEFT"/>+ StartPointEditor(hWnd)<BR ALIGN="LEFT"/>+ StartLineEditor(hWnd)<BR ALIGN="LEFT"/>+ StartRectEditor(hWnd)<BR ALIGN="LEFT"/>+ StartEllipseEditor(hWnd)<BR ALIGN="LEFT"/>+ OnLBdown(hWnd, point)<BR ALIGN="LEFT"/>+ OnLBup(hWnd, point)<BR ALIGN="LEFT"/>+ OnMouseMove(hWnd, point)<BR ALIGN="LEFT"/>+ OnPaint(hdc)<BR ALIGN="LEFT"/>+ OnCancel(hWnd)<BR ALIGN="LEFT"/>- SwitchEditor(hWnd, newEditor, title)</TD></TR></TABLE>>];
+
+{rank=same; ShapeObjectsEditor; Editor; }
+{rank=same; Shape; ShapeEditor;}
+{rank=same; PointShape; LineShape; RectShape; EllipseShape;}
+{rank=same; PointEditor; LineEditor; RectEditor; EllipseEditor;}
+ShapeObjectsEditor -> Shape [dir=both, arrowtail=diamond, arrowhead=none,label="0..103"];
+ShapeObjectsEditor -> ShapeEditor [dir=both, arrowtail=diamond, arrowhead=none,label="0..1"];
+Editor -> ShapeEditor [dir=back,arrowtail=empty];
+ShapeEditor -> Shape [style=dashed,arrowhead=open,label="створює / передає",constraint=false];
+Shape -> PointShape [dir=back,arrowtail=empty];
+Shape -> LineShape [dir=back,arrowtail=empty];
+Shape -> RectShape [dir=back,arrowtail=empty];
+Shape -> EllipseShape [dir=back,arrowtail=empty];
+ShapeEditor -> PointEditor [dir=back,arrowtail=empty];
+ShapeEditor -> LineEditor [dir=back,arrowtail=empty];
+ShapeEditor -> RectEditor [dir=back,arrowtail=empty];
+ShapeEditor -> EllipseEditor [dir=back,arrowtail=empty];
+{ rank=sink; Legend; }
+Legend [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="3"><TR><TD>Порожній трикутник — успадкування; заповнений ромб — володіння; пунктир — залежність.</TD></TR><TR><TD>+ public; # protected; - private. Системні типи та видалені операції копіювання не деталізовано.</TD></TR></TABLE>>];
+}
