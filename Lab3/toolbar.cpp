@@ -28,7 +28,7 @@ bool Toolbar::Create(
         TOOLBARCLASSNAMEW,
         nullptr,
         WS_CHILD | WS_VISIBLE |
-        TBSTYLE_FLAT | CCS_TOP,
+        TBSTYLE_FLAT | TBSTYLE_TOOLTIPS | CCS_TOP,
         0, 0, 0, 0,
         hParent,
         reinterpret_cast<HMENU>(
@@ -39,6 +39,14 @@ bool Toolbar::Create(
 
     if (!hToolbar)
         return false;
+
+    // Використання Unicode
+    SendMessageW(
+        hToolbar,
+        TB_SETUNICODEFORMAT,
+        TRUE,
+        0
+    );
 
     // Передавання розміру структури кнопки
     SendMessageW(
@@ -105,7 +113,7 @@ bool Toolbar::Create(
         buttons[i].iBitmap = i;
         buttons[i].idCommand = commands[i];
         buttons[i].fsState = TBSTATE_ENABLED;
-        buttons[i].fsStyle = BTNS_BUTTON;
+        buttons[i].fsStyle = BTNS_CHECKGROUP;
         buttons[i].iString = -1;
     }
 
@@ -123,6 +131,42 @@ bool Toolbar::Create(
     Resize();
 
     return true;
+}
+
+// Позначення активної кнопки
+void Toolbar::SetActiveTool(int command)
+{
+    if (!hToolbar)
+        return;
+
+    const int commands[4] = {
+        IDM_POINT,
+        IDM_LINE,
+        IDM_RECT,
+        IDM_ELLIPSE
+    };
+
+    // Зняття позначок з інших кнопок
+    for (int i = 0; i < 4; i++)
+    {
+        if (commands[i] != command)
+        {
+            SendMessageW(
+                hToolbar,
+                TB_CHECKBUTTON,
+                commands[i],
+                MAKELPARAM(FALSE, 0)
+            );
+        }
+    }
+
+    // Позначення вибраної кнопки
+    SendMessageW(
+        hToolbar,
+        TB_CHECKBUTTON,
+        command,
+        MAKELPARAM(TRUE, 0)
+    );
 }
 
 // Оновлення розмірів панелі

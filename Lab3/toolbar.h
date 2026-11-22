@@ -20,6 +20,8 @@ public:
 
     bool Create(HWND hParent, HINSTANCE hInstance);
 
+    void SetActiveTool(int command);
+
     void Resize();
     void Destroy();
 };

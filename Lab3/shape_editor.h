@@ -18,7 +18,7 @@ private:
     ShapeEditor* pse = nullptr;
 
     void SwitchEditor(HWND hWnd,
-        ShapeEditor* newEditor, const wchar_t* title);
+        ShapeEditor* newEditor);
 
 public:
     ShapeObjectsEditor();

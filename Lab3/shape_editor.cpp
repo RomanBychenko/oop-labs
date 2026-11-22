@@ -21,8 +21,7 @@ ShapeObjectsEditor::~ShapeObjectsEditor()
 
 // Перемикання поточного редактора
 void ShapeObjectsEditor::SwitchEditor(
-    HWND hWnd, ShapeEditor* newEditor,
-    const wchar_t* title)
+    HWND hWnd, ShapeEditor* newEditor)
 {
     if (pse)
     {
@@ -32,37 +31,31 @@ void ShapeObjectsEditor::SwitchEditor(
 
     pse = newEditor;
 
-    SetWindowTextW(hWnd, title);
-
     InvalidateRect(hWnd, nullptr, TRUE);
 }
 
 // Вибір крапки
 void ShapeObjectsEditor::StartPointEditor(HWND hWnd)
 {
-    SwitchEditor(hWnd, new PointEditor(),
-        L"Lab3 — Крапка");
+    SwitchEditor(hWnd, new PointEditor());
 }
 
 // Вибір лінії
 void ShapeObjectsEditor::StartLineEditor(HWND hWnd)
 {
-    SwitchEditor(hWnd, new LineEditor(),
-        L"Lab3 — Лінія");
+    SwitchEditor(hWnd, new LineEditor());
 }
 
 // Вибір прямокутника
 void ShapeObjectsEditor::StartRectEditor(HWND hWnd)
 {
-    SwitchEditor(hWnd, new RectEditor(),
-        L"Lab3 — Прямокутник");
+    SwitchEditor(hWnd, new RectEditor());
 }
 
 // Вибір еліпса
 void ShapeObjectsEditor::StartEllipseEditor(HWND hWnd)
 {
-    SwitchEditor(hWnd, new EllipseEditor(),
-        L"Lab3 — Еліпс");
+    SwitchEditor(hWnd, new EllipseEditor());
 }
 
 // Початок введення фігури

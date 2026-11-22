@@ -17,11 +17,20 @@ private:
     ShapeObjectsEditor shapeEditor;
     Toolbar toolbar;
 
+    // Ідентифікатор поточного інструмента
+    int currentTool = 0;
+
     ATOM RegisterWindowClass();
     BOOL InitInstance(int nCmdShow);
     bool CreateObjectsMenu(HWND hWnd);
 
     bool OnCommand(HWND hWnd, int command);
+
+    LRESULT OnNotify(NMHDR* header);
+
+    void OnInitMenuPopup(
+        HWND hWnd, HMENU popupMenu);
+
     void OnPaint(HWND hWnd);
     void OnDestroy(HWND hWnd);
 

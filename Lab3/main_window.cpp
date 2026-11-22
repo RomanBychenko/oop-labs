@@ -104,7 +104,11 @@ BOOL MainWindow::InitInstance(int nCmdShow)
     }
 
     // Початковий інструмент - крапка
-    shapeEditor.StartPointEditor(hWnd);
+    OnCommand(hWnd, IDM_POINT);
+
+    SetWindowTextW(
+        hWnd,
+        L"Lab3 — Графічний редактор");
 
     ShowWindow(hWnd, nCmdShow);
     UpdateWindow(hWnd);
@@ -227,6 +231,21 @@ LRESULT MainWindow::HandleMessage(
         toolbar.Resize();
         return 0;
 
+    case WM_NOTIFYFORMAT:
+        if (lParam == NF_QUERY)
+            return NFR_UNICODE;
+        break;
+
+    case WM_NOTIFY:
+        return OnNotify(
+            reinterpret_cast<NMHDR*>(lParam));
+
+    case WM_INITMENUPOPUP:
+        OnInitMenuPopup(
+            hWnd,
+            reinterpret_cast<HMENU>(wParam));
+        return 0;
+
     case WM_COMMAND:
         if (OnCommand(hWnd, LOWORD(wParam)))
             return 0;
@@ -295,6 +314,8 @@ LRESULT MainWindow::HandleMessage(
 }
 
 // Обробка команд меню
+
+// Обробка команд меню та Toolbar
 bool MainWindow::OnCommand(
     HWND hWnd, int command)
 {
@@ -302,19 +323,19 @@ bool MainWindow::OnCommand(
     {
     case IDM_POINT:
         shapeEditor.StartPointEditor(hWnd);
-        return true;
+        break;
 
     case IDM_LINE:
         shapeEditor.StartLineEditor(hWnd);
-        return true;
+        break;
 
     case IDM_RECT:
         shapeEditor.StartRectEditor(hWnd);
-        return true;
+        break;
 
     case IDM_ELLIPSE:
         shapeEditor.StartEllipseEditor(hWnd);
-        return true;
+        break;
 
     case IDM_ABOUT:
         DialogBoxW(
@@ -327,10 +348,105 @@ bool MainWindow::OnCommand(
     case IDM_EXIT:
         DestroyWindow(hWnd);
         return true;
+
+    default:
+        return false;
     }
 
-    return false;
+    // Збереження поточного інструмента
+    currentTool = command;
+
+    // Оновлення стану кнопок Toolbar
+    toolbar.SetActiveTool(currentTool);
+
+    return true;
 }
+
+
+// Обробка текстових підказок Toolbar
+LRESULT MainWindow::OnNotify(NMHDR* header)
+{
+    if (!header)
+        return 0;
+
+    if (header->code == TTN_GETDISPINFOW)
+    {
+        NMTTDISPINFOW* info =
+            reinterpret_cast<NMTTDISPINFOW*>(header);
+
+        const wchar_t* text = nullptr;
+
+        switch (header->idFrom)
+        {
+        case IDM_POINT:
+            text = L"Крапка";
+            break;
+
+        case IDM_LINE:
+            text = L"Лінія";
+            break;
+
+        case IDM_RECT:
+            text = L"Прямокутник";
+            break;
+
+        case IDM_ELLIPSE:
+            text = L"Еліпс";
+            break;
+        }
+
+        if (text)
+        {
+            lstrcpynW(
+                info->szText,
+                text,
+                ARRAYSIZE(info->szText));
+
+            info->lpszText = info->szText;
+            info->hinst = nullptr;
+        }
+    }
+
+    return 0;
+}
+
+
+// Позначення поточного інструмента в меню
+void MainWindow::OnInitMenuPopup(
+    HWND hWnd, HMENU popupMenu)
+{
+    HMENU mainMenu = GetMenu(hWnd);
+
+    if (!mainMenu)
+        return;
+
+    // Меню "Об'єкти" знаходиться на другій позиції
+    HMENU objectsMenu = GetSubMenu(mainMenu, 1);
+
+    if (!objectsMenu || popupMenu != objectsMenu)
+        return;
+
+    const int commands[4] = {
+        IDM_POINT,
+        IDM_LINE,
+        IDM_RECT,
+        IDM_ELLIPSE
+    };
+
+    // Позначення тільки поточного інструмента
+    for (int i = 0; i < 4; i++)
+    {
+        CheckMenuItem(
+            objectsMenu,
+            commands[i],
+            MF_BYCOMMAND |
+            (commands[i] == currentTool
+                ? MF_CHECKED
+                : MF_UNCHECKED)
+        );
+    }
+}
+
 
 // Перемальовування вікна
 void MainWindow::OnPaint(HWND hWnd)
