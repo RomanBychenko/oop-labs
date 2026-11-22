@@ -1,3 +1,4 @@
+
 #include "editor.h"
 
 // Звільнення незавершеного об'єкта
@@ -129,8 +130,14 @@ Shape* RectEditor::CreateShape() const
     return new RectShape();
 }
 
-// Введення прямокутника від центру до кута
-void RectEditor::SetCoordinates(
+// Створення еліпса
+Shape* EllipseEditor::CreateShape() const
+{
+    return new EllipseShape();
+}
+
+// Введення еліпса від центру до кута
+void EllipseEditor::SetCoordinates(
     Shape& shape, POINT start, POINT end) const
 {
     long dx = end.x - start.x;
@@ -142,10 +149,4 @@ void RectEditor::SetCoordinates(
         end.x,
         end.y
     );
-}
-
-// Створення еліпса
-Shape* EllipseEditor::CreateShape() const
-{
-    return new EllipseShape();
 }

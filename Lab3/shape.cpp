@@ -1,3 +1,4 @@
+
 #include "shape.h"
 
 // Збереження координат об'єкта
@@ -49,10 +50,10 @@ void Shape::DrawWithStyle(HDC hdc, int penStyle, HBRUSH brush)
     DeleteObject(pen);
 }
 
-// Гумовий слід - чорний пунктир без заповнення
+// Гумовий слід - чорна суцільна лінія без заповнення
 void Shape::ShowPreview(HDC hdc)
 {
-    DrawWithStyle(hdc, PS_DOT,
+    DrawWithStyle(hdc, PS_SOLID,
         (HBRUSH)GetStockObject(NULL_BRUSH));
 }
 
@@ -106,7 +107,7 @@ void EllipseShape::DrawGeometry(HDC hdc)
 
 void EllipseShape::Show(HDC hdc)
 {
-    HBRUSH brush = CreateSolidBrush(RGB(0, 255, 255));
+    HBRUSH brush = CreateSolidBrush(RGB(255, 192, 203));
 
     if (!brush)
         return;

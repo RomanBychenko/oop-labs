@@ -1,14 +1,14 @@
+
 #include "shape_editor.h"
 #include "editor.h"
 #include "shape.h"
 
-// Створення динамічного масиву вказівників
+// Створення головного редактора
 ShapeObjectsEditor::ShapeObjectsEditor()
 {
-    pcshape = new Shape * [MAX_SHAPES] {};
 }
 
-// Звільнення динамічної пам'яті
+// Звільнення динамічних об'єктів
 ShapeObjectsEditor::~ShapeObjectsEditor()
 {
     delete pse;
@@ -17,8 +17,6 @@ ShapeObjectsEditor::~ShapeObjectsEditor()
     {
         delete pcshape[i];
     }
-
-    delete[] pcshape;
 }
 
 // Перемикання поточного редактора
@@ -77,7 +75,7 @@ void ShapeObjectsEditor::OnLBdown(
     if (count >= MAX_SHAPES)
     {
         MessageBoxW(hWnd,
-            L"Досягнуто максимальну кількість фігур (103).",
+            L"Досягнуто максимальну кількість фігур (104).",
             L"Lab3",
             MB_OK | MB_ICONWARNING);
 

@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "shape.h"
@@ -66,9 +67,6 @@ class RectEditor : public ShapeEditor
 {
 protected:
     Shape* CreateShape() const override;
-
-    void SetCoordinates(
-        Shape& shape, POINT start, POINT end) const override;
 };
 
 // Редактор еліпса
@@ -76,4 +74,7 @@ class EllipseEditor : public ShapeEditor
 {
 protected:
     Shape* CreateShape() const override;
+
+    void SetCoordinates(
+        Shape& shape, POINT start, POINT end) const override;
 };

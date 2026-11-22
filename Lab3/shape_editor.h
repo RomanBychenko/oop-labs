@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <windows.h>
@@ -9,9 +10,9 @@ class ShapeEditor;
 class ShapeObjectsEditor
 {
 private:
-    static constexpr int MAX_SHAPES = 103;
+    static constexpr int MAX_SHAPES = 104;
 
-    Shape** pcshape;
+    Shape* pcshape[MAX_SHAPES] = {};
     int count = 0;
 
     ShapeEditor* pse = nullptr;
