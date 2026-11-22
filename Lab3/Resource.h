@@ -21,6 +21,9 @@
 #define IDM_LINE        41002
 #define IDM_RECT        41003
 #define IDM_ELLIPSE     41004
+// Ресурси панелі інструментів
+#define IDB_TOOLBAR       200
+#define IDC_SHAPE_TOOLBAR 1001
 
 // Следующие стандартные значения для новых объектов
 //

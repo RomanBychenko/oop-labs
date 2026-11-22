@@ -84,7 +84,7 @@ BOOL MainWindow::InitInstance(int nCmdShow)
     HWND hWnd = CreateWindowW(
         szWindowClass,
         szTitle,
-        WS_OVERLAPPEDWINDOW,
+        WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
         CW_USEDEFAULT,
         CW_USEDEFAULT,
         900,
@@ -220,6 +220,13 @@ LRESULT MainWindow::HandleMessage(
 {
     switch (message)
     {
+    case WM_CREATE:
+        return toolbar.Create(hWnd, hInst) ? 0 : -1;
+
+    case WM_SIZE:
+        toolbar.Resize();
+        return 0;
+
     case WM_COMMAND:
         if (OnCommand(hWnd, LOWORD(wParam)))
             return 0;
@@ -340,6 +347,8 @@ void MainWindow::OnPaint(HWND hWnd)
 void MainWindow::OnDestroy(HWND hWnd)
 {
     shapeEditor.OnCancel(hWnd);
+
+    toolbar.Destroy();
 
     PostQuitMessage(0);
 }

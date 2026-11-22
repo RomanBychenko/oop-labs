@@ -3,6 +3,7 @@
 
 #include <windows.h>
 #include "shape_editor.h"
+#include "toolbar.h"
 
 // Клас головного вікна програми
 class MainWindow
@@ -14,6 +15,7 @@ private:
     WCHAR szWindowClass[100] = {};
 
     ShapeObjectsEditor shapeEditor;
+    Toolbar toolbar;
 
     ATOM RegisterWindowClass();
     BOOL InitInstance(int nCmdShow);
