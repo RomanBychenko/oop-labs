@@ -1,0 +1,34 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.22, ranksep=0.65, splines=polyline, label="Lab3 — UML-діаграма класів\nОсновні поля та методи", labelloc=t, fontsize=19, fontname="DejaVu Sans"];
+node [shape=record, fontname="DejaVu Sans", fontsize=10, color="#333333", style=filled, fillcolor="white", margin="0.09,0.05"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.75];
+MainWindow [label="{MainWindow|- shapeEditor: ShapeObjectsEditor\l- toolbar: Toolbar\l- currentTool: int\l|+ Run(...)\l- WndProc(...) (static)\l- HandleMessage(...)\l- OnCommand(...)\l- OnNotify(...)\l- OnInitMenuPopup(...)\l- OnPaint(...)\l- OnDestroy(...)\l}"];
+Toolbar [label="{Toolbar|- hToolbar: HWND\l- hImages: HIMAGELIST\l|+ Create(...)\l+ SetActiveTool(...)\l+ Resize()\l+ Destroy()\l+ ~Toolbar()\l}"];
+ShapeObjectsEditor [label="{ShapeObjectsEditor|- MAX_SHAPES: int = 104 (static)\l- pcshape: Shape*[104]\l- count: int\l- pse: ShapeEditor*\l|+ StartPointEditor(...)\l+ StartLineEditor(...)\l+ StartRectEditor(...)\l+ StartEllipseEditor(...)\l+ OnLBdown(...) / OnLBup(...)\l+ OnMouseMove(...) / OnPaint(...)\l+ OnCancel(...)\l- SwitchEditor(...)\l}"];
+Shape [label="{«abstract»\nShape|# xs1, ys1, xs2, ys2: long\l|+ Set(...)\l+ Show(HDC) = 0\l+ ShowPreview(HDC)\l# DrawGeometry(HDC) = 0\l# GetBounds()\l# DrawWithStyle(...)\l}"];
+Editor [label="{«abstract»\nEditor|+ OnLBdown(...) = 0\l+ OnLBup(...) = 0\l+ OnMouseMove(...) = 0\l+ OnPaint(HDC) = 0\l}"];
+ShapeEditor [label="{«abstract»\nShapeEditor|- currentShape: Shape*\l- startPoint: POINT\l- dragging: bool\l|# CreateShape() = 0\l# SetCoordinates(...)\l+ OnLBdown(...) / OnLBup(...)\l+ OnMouseMove(...) / OnPaint(...)\l+ TakeShape()\l+ Cancel(...)\l}"];
+PointShape [label="{PointShape|+ Show(HDC)\l# DrawGeometry(HDC)\l}"];
+PointEditor [label="{PointEditor|# CreateShape()\l# SetCoordinates(...)\l}"];
+LineShape [label="{LineShape|+ Show(HDC)\l# DrawGeometry(HDC)\l}"];
+LineEditor [label="{LineEditor|# CreateShape()\l}"];
+RectShape [label="{RectShape|+ Show(HDC)\l# DrawGeometry(HDC)\l}"];
+RectEditor [label="{RectEditor|# CreateShape()\l}"];
+EllipseShape [label="{EllipseShape|+ Show(HDC)\l# DrawGeometry(HDC)\l}"];
+EllipseEditor [label="{EllipseEditor|# CreateShape()\l# SetCoordinates(...)\l}"];
+MainWindow -> Toolbar [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1"];
+MainWindow -> ShapeObjectsEditor [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1"];
+{rank=same; Shape; Editor;}
+ShapeObjectsEditor -> Shape [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..104"];
+ShapeObjectsEditor -> ShapeEditor [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..1"];
+Editor -> ShapeEditor [dir=back, arrowtail=empty];
+ShapeEditor -> Shape [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..1", constraint=false];
+Shape -> PointShape [dir=back, arrowtail=empty];
+ShapeEditor -> PointEditor [dir=back, arrowtail=empty];
+Shape -> LineShape [dir=back, arrowtail=empty];
+ShapeEditor -> LineEditor [dir=back, arrowtail=empty];
+Shape -> RectShape [dir=back, arrowtail=empty];
+ShapeEditor -> RectEditor [dir=back, arrowtail=empty];
+Shape -> EllipseShape [dir=back, arrowtail=empty];
+ShapeEditor -> EllipseEditor [dir=back, arrowtail=empty];
+}
