@@ -146,6 +146,7 @@
     <ClInclude Include="editor.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Lab3.h" />
+    <ClInclude Include="main_window.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="shape.h" />
     <ClInclude Include="shape_editor.h" />
@@ -154,6 +155,7 @@
   <ItemGroup>
     <ClCompile Include="editor.cpp" />
     <ClCompile Include="Lab3.cpp" />
+    <ClCompile Include="main_window.cpp" />
     <ClCompile Include="shape.cpp" />
     <ClCompile Include="shape_editor.cpp" />
   </ItemGroup>
